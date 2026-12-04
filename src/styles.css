@@ -290,3 +290,15 @@ section { position: relative; }
 
 @media (max-width: 380px) { .dg { width: 44px; height: 64px; font-size: 48px; } .slot { width: 46px; height: 66px; font-size: 40px; } }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .mq div, .slot.cur { animation: none; } }
+
+/* Dec 4: the boy's problem on the intro */
+.boy { top: 11%; }
+.boy-tag { display: flex; justify-content: space-between; align-items: baseline; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); margin-bottom: 12px; }
+.boy-tag b { font-family: var(--A); font-size: 22px; letter-spacing: .02em; color: var(--chalk); font-weight: 400; transition: color .4s; }
+.boy-tag b.done { color: var(--brass); }
+.boy-a, .boy-b { font-family: var(--A); font-size: clamp(30px, 9.6vw, 46px); line-height: 1.04; text-align: right; }
+.boy-b small { color: var(--brass); font-size: .62em; margin-right: .35em; vertical-align: .12em; }
+.boy .eq-rule { margin: 10px 0 8px; }
+.boy-res { font-size: clamp(30px, 9.6vw, 46px); line-height: 1.04; min-height: 0; }
+.boy-foot { margin-top: 10px; text-align: right; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--chalk); opacity: 0; transition: opacity .6s; }
+.boy-foot.on { opacity: .8; }

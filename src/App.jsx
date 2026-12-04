@@ -141,6 +141,37 @@ function Equation({ a = "5,132,437,201", m = "11", res = "56,456,809,211", delay
   );
 }
 
+// Dec 4: the book's own demonstration. A ten-year-old wrote this answer on the
+// blackboard in seventy seconds. The answer writes itself right to left, like the method.
+const BOY = { a: "5,132,437,201", b: "452,736,502,785", res: ["2,323,641,669,", "144,374,104,785"] };
+function BoyProblem({ delay = 1600, step = 150 }) {
+  const all = BOY.res.join("");
+  const [on, setOn] = useState(0);
+  useEffect(() => {
+    let k = 0, t;
+    const tick = () => { k++; setOn(k); if (k < all.length) t = setTimeout(tick, step); };
+    t = setTimeout(tick, delay);
+    return () => clearTimeout(t);
+  }, []);
+  const digits = all.replace(/,/g, "").length;
+  const shown = all.slice(all.length - on).replace(/,/g, "").length;
+  const secs = Math.round((shown / digits) * 70);
+  let pos = all.length;
+  const lines = BOY.res.map((ln) => { const start = pos - ln.length; pos = start; return { ln, start }; });
+  return (
+    <div className="eq boy">
+      <div className="boy-tag"><span>A ten-year-old, at the blackboard</span><b className={on >= all.length ? "done" : ""}>{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}</b></div>
+      <div className="boy-a">{BOY.a}</div>
+      <div className="boy-b"><small>×</small>{BOY.b}</div>
+      <div className="eq-rule" />
+      {lines.map(({ ln, start }) => (
+        <div key={start} className="eq-res boy-res">{ln.split("").map((c, i) => <i key={i} className={all.length - (start + i) <= on ? "on" : ""}>{c}</i>)}</div>
+      ))}
+      <div className={"boy-foot" + (on >= all.length ? " on" : "")}>Seventy seconds. No paper.</div>
+    </div>
+  );
+}
+
 function Intro({ onStart, onSkip }) {
   useMotion("intro");
   return (
@@ -149,7 +180,7 @@ function Intro({ onStart, onSkip }) {
         <video className="ph" src={IMG("t_hero").replace(".jpg", ".mp4")} poster={IMG("t_c3")} autoPlay muted loop playsInline />
         <div className="shade" /><div className="frame" />
         <div className="top"><span>Trachtenberg</span><span className="b">Speed system</span></div>
-        <div className="mid"><Equation /></div>
+        <div className="mid"><BoyProblem /></div>
         <div className="copy">
           <div className="eyebrow rv">No paper. No tables.</div>
           <h1 className="rv d1">In your<br /><b>head.</b></h1>
