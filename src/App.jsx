@@ -156,8 +156,8 @@ function BoyProblem({ delay = 1600, step = 150 }) {
   const digits = all.replace(/,/g, "").length;
   const shown = all.slice(all.length - on).replace(/,/g, "").length;
   const secs = Math.round((shown / digits) * 70);
-  let pos = all.length;
-  const lines = BOY.res.map((ln) => { const start = pos - ln.length; pos = start; return { ln, start }; });
+  let pos = 0;
+  const lines = BOY.res.map((ln) => { const start = pos; pos += ln.length; return { ln, start }; });
   return (
     <div className="eq boy">
       <div className="boy-tag"><span>A ten-year-old, at the blackboard</span><b className={on >= all.length ? "done" : ""}>{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}</b></div>
