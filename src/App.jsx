@@ -159,7 +159,7 @@ function BoyProblem({ delay = 1600, step = 150 }) {
   let pos = 0;
   const lines = BOY.res.map((ln) => { const start = pos; pos += ln.length; return { ln, start }; });
   return (
-    <div className="eq boy">
+    <div className="eq boy chalked">
       <div className="boy-tag"><span>A ten-year-old, at the blackboard</span><b className={on >= all.length ? "done" : ""}>{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}</b></div>
       <div className="boy-a">{BOY.a}</div>
       <div className="boy-b"><small>×</small>{BOY.b}</div>
@@ -177,7 +177,7 @@ function Intro({ onStart, onSkip }) {
   return (
     <div className="tt intro">
       <section className="hero in">
-        <video className="ph" src={IMG("t_hero").replace(".jpg", ".mp4")} poster={IMG("t_c3")} autoPlay muted loop playsInline />
+        <Photo name="t_hand" />
         <div className="shade" /><div className="frame" />
         <div className="top"><span>Trachtenberg</span><span className="b">Speed system</span></div>
         <div className="mid"><BoyProblem /></div>
@@ -189,6 +189,7 @@ function Intro({ onStart, onSkip }) {
           <button className="link rv d4" onClick={onSkip}>Already know the method? Skip to practice</button>
         </div>
       </section>
+      <div className="story-ph"><Photo name="t_story" par /><div className="shade" /></div>
       <section className="story io">
         <div className="eyebrow rv">The system</div>
         <h2 className="rv d1">{INTRO.title}</h2>
@@ -528,9 +529,9 @@ function Practice({ st, update }) {
 
 // ---------------------------------------------------------------------------- drills
 const DRILLS = [
-  { id: "half", x: "½", t: "Halve & drop", d: "Floor-halving on sight, 0–9. The single most-used move in the ×6/7/5/4/3 rules." },
-  { id: "odd", x: "5", t: "Odd → +5 reflex", d: "Snap-judge whether a digit adds 5. Should be automatic, not calculated." },
-  { id: "col", x: "▦", t: "Single column", d: "One digit, one neighbor, one multiplier — give just that column's value, no carries." },
+  { id: "half", img: "t_dhalf", x: "½", t: "Halve & drop", d: "Floor-halving on sight, 0–9. The single most-used move in the ×6/7/5/4/3 rules." },
+  { id: "odd", img: "t_dodd", x: "5", t: "Odd → +5 reflex", d: "Snap-judge whether a digit adds 5. Should be automatic, not calculated." },
+  { id: "col", img: "t_dcol", x: "▦", t: "Single column", d: "One digit, one neighbor, one multiplier — give just that column's value, no carries." },
 ];
 function genDrill(id) {
   if (id === "half") { const n = rand(0, 9); return { prompt: `½ of ${n}`, answer: String(Math.floor(n / 2)) }; }
@@ -546,14 +547,15 @@ function Drills({ update }) {
   if (id) return <Drill id={id} back={() => setId(null)} update={update} />;
   return (
     <div className="drills">
-      <section className="d-head io in">
+      <section className="d-head band io in">
+        <Photo name="t_drills" /><div className="shade" />
         <div className="eyebrow rv">Sub-drills</div>
         <h1 className="rv d1">Drill the slow <b>move.</b></h1>
         <p className="rv d2">Full problems train the whole pipeline at once. These isolate the single operations that bottleneck it — drill the slow one alone and the full method speeds up underneath you.</p>
       </section>
       {DRILLS.map((d, i) => (
         <button key={d.id} className="dcard io" onClick={() => setId(d.id)}>
-          <span className="dx rv">{d.x}</span>
+          <Photo name={d.img} /><span className="dx rv">{d.x}</span>
           <span className="dt rv d1">{d.t}</span>
           <span className="dd rv d2">{d.d}</span>
           <span className="dgo rv d2">Start →</span>
@@ -629,7 +631,8 @@ function Ledger({ st, reset }) {
   const totalRight = ORDER.reduce((a, m) => a + (st.skills[m].correct || 0), 0);
   return (
     <div className="ledger">
-      <section className="l-head io in">
+      <section className="l-head band io in">
+        <Photo name="t_ledger" /><div className="shade" />
         <div className="eyebrow rv">The ledger</div>
         <h1 className="rv d1">Every problem, <b>counted.</b></h1>
       </section>

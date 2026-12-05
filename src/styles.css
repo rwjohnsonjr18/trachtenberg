@@ -302,3 +302,35 @@ section { position: relative; }
 .boy-res { font-size: clamp(30px, 9.6vw, 46px); line-height: 1.04; min-height: 0; }
 .boy-foot { margin-top: 10px; text-align: right; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--chalk); opacity: 0; transition: opacity .6s; }
 .boy-foot.on { opacity: .8; }
+
+/* Dec 4 evening: less "AI render", more film. Grain, lower saturation, slow drift. */
+.ph { filter: saturate(.72) contrast(1.08) brightness(.96) sepia(.08); }
+.hero::after, .band::after, .story-ph::after { content: ""; position: absolute; inset: -50%; z-index: 3; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(6) infinite; }
+@keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-4%,3%)} 40%{transform:translate(3%,-2%)} 60%{transform:translate(-2%,-4%)} 80%{transform:translate(4%,2%)} 100%{transform:translate(0,0)} }
+.hero > .ph { animation: drift 24s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+@keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-1.5%, 1%); } }
+.intro .hero > .ph { opacity: .9; object-position: 30% 50%; }
+/* the boy's problem, chalked on the board */
+.chalked .boy-a, .chalked .boy-b, .chalked .boy-res { font-family: var(--C); font-weight: 600; font-size: clamp(36px, 11vw, 54px); line-height: .98; letter-spacing: .01em;
+  color: #f2eee4; text-shadow: 0 0 1px rgba(255,255,255,.6), 1px 1px 0 rgba(255,255,255,.08), 0 0 14px rgba(255,255,255,.12); }
+.chalked .boy-a { transform: rotate(-1.2deg); }
+.chalked .boy-b { transform: rotate(-.6deg); }
+.chalked .boy-b small { color: #f2eee4; opacity: .85; }
+.chalked .eq-rule { height: 3px; background: #f2eee4; opacity: .85; border-radius: 2px; transform: rotate(-.8deg); }
+.chalked .boy-res { color: #f6e6b8; }
+.chalked .boy-res i { opacity: 1; transform: none; clip-path: inset(0 0 0 100%); transition: clip-path .22s ease-out; }
+.chalked .boy-res i.on { clip-path: inset(0 0 0 0); }
+.chalked .boy-res:nth-of-type(odd) { transform: rotate(-.7deg); }
+.chalked .boy-tag span { color: #f2eee4; opacity: .8; }
+/* photo bands */
+.band { position: relative; overflow: hidden; min-height: 56vh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 34px; }
+.band > *:not(.ph):not(.shade) { position: relative; z-index: 4; }
+.band .ph { opacity: .8; animation: drift 24s ease-in-out infinite alternate; }
+.d-head.band p { margin-top: -6px; color: rgba(239,233,220,.82); }
+.story-ph { position: relative; height: 62vh; overflow: hidden; }
+.story-ph .ph { opacity: .85; }
+.dcard { position: relative; overflow: hidden; min-height: 150px; }
+.dcard > .ph { opacity: .34; z-index: 0; }
+.dcard > span { position: relative; z-index: 1; }
