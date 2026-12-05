@@ -334,3 +334,8 @@ section { position: relative; }
 .dcard { position: relative; overflow: hidden; min-height: 150px; }
 .dcard > .ph { opacity: .34; z-index: 0; }
 .dcard > span { position: relative; z-index: 1; }
+/* put the chalk tip where the last digit lands */
+.intro .hero > .ph { object-position: 0% 50%; transform-origin: 80% 47%; animation: drift-tip 22s ease-in-out infinite alternate; }
+@keyframes drift-tip { from { transform: scale(1); } to { transform: scale(1.07); } }
+.boy.chalked { left: 22px; right: 74px; top: 10%; }
+.chalked .boy-a, .chalked .boy-b, .chalked .boy-res { font-size: clamp(32px, 10.4vw, 46px); }
