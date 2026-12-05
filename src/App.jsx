@@ -143,7 +143,7 @@ function Equation({ a = "5,132,437,201", m = "11", res = "56,456,809,211", delay
 
 // Dec 4: the book's own demonstration. A ten-year-old wrote this answer on the
 // blackboard in seventy seconds. The answer writes itself right to left, like the method.
-const BOY = { a: "5,132,437,201", b: "452,736,502,785", res: ["2,323,641,669,", "144,374,104,785"] };
+const BOY = { a: "5132437201", b: "452736502785", res: ["2323641669144374104785"] };
 function BoyProblem({ delay = 1600, step = 150 }) {
   const all = BOY.res.join("");
   const [on, setOn] = useState(0);

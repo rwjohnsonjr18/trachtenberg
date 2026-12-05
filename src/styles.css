@@ -347,3 +347,9 @@ section { position: relative; }
 .chalked .eq-rule { transform: none; filter: url(#chalkf); }
 .chalked .boy-res:nth-of-type(odd) { transform: none; }
 .chalked .boy-b small { font-size: 1em; opacity: .75; }
+
+/* one answer, one line, written the way it would be on a board: no commas, columns lined up */
+.chalked .boy-a, .chalked .boy-b, .chalked .boy-res { font-size: clamp(24px, 8.6vw, 36px); letter-spacing: .04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.boy.chalked { right: 22px; }
+.chalked .boy-a, .chalked .boy-b, .chalked .boy-res { font-size: calc((min(100vw, 520px) - 44px) / 12.6); letter-spacing: .01em; }
+.chalked .boy-a, .chalked .boy-b, .chalked .boy-res { letter-spacing: .05em; }
