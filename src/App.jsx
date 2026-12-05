@@ -160,7 +160,8 @@ function BoyProblem({ delay = 1600, step = 150 }) {
   const lines = BOY.res.map((ln) => { const start = pos; pos += ln.length; return { ln, start }; });
   return (
     <div className="eq boy chalked">
-      <div className="boy-tag"><span>A ten-year-old, at the blackboard</span><b className={on >= all.length ? "done" : ""}>{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}</b></div>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true"><filter id="chalkf"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d" /><feComponentTransfer in="n" result="m"><feFuncA type="table" tableValues="0 0 .9 1" /></feComponentTransfer><feComposite in="d" in2="m" operator="in" /></filter></svg>
+      <div className="boy-tag"><span>A ten-year-old, 1950s</span><b className={on >= all.length ? "done" : ""}>{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}</b></div>
       <div className="boy-a">{BOY.a}</div>
       <div className="boy-b"><small>×</small>{BOY.b}</div>
       <div className="eq-rule" />
