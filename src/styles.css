@@ -353,3 +353,4 @@ section { position: relative; }
 .boy.chalked { right: 22px; }
 .chalked .boy-a, .chalked .boy-b, .chalked .boy-res { font-size: calc((min(100vw, 520px) - 44px) / 12.6); letter-spacing: .01em; }
 .chalked .boy-a, .chalked .boy-b, .chalked .boy-res { letter-spacing: .05em; }
+.boy.chalked { top: 23%; }
