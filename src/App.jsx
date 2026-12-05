@@ -8,6 +8,7 @@ import {
   bestInARow,
 } from "./engine.js";
 import { INTRO, LESSONS, CHAPTERS, chapterNo } from "./content.js";
+import Dust from "./Dust.jsx";
 
 // ---------------------------------------------------------------------------- storage
 const KEY = "tt";
@@ -256,7 +257,7 @@ function Home({ st, open, practice, story }) {
         const c = CHAPTERS[m];
         return (
           <section key={m} className={"ch io" + (open_ ? "" : " locked") + (m === cur ? " cur" : "")} onClick={() => open_ && open(m)}>
-            <Photo name={c.img} par />
+            <Dust still n={LESSONS[m].examples[0] ? LESSONS[m].examples[0].n : 623} m={m} className="ch-dust" />
             <div className="no">×{m}</div>
             <div className="ch-t">
               <div className="eyebrow rv">Rule {pad2(chapterNo(m))}</div>
@@ -338,10 +339,9 @@ function Lesson({ m, st, back, practice }) {
   return (
     <div className="lesson">
       <section className="hero lesson-hero in">
-        <Photo name={c.img} />
-        <div className="shade" /><div className="frame" />
+        <Dust key={m} n={L.examples[0] ? L.examples[0].n : 623} m={m} />
+        <div className="shade dust-shade" /><div className="frame" />
         <div className="top"><button className="back" onClick={back}>‹ Rules</button><span className="b">Rule {pad2(chapterNo(m))} / 09</span></div>
-        <div className="big-x rv">×{m}</div>
         <div className="copy">
           <div className="eyebrow rv">{c.name}</div>
           <h1 className="rv d1 rule-h">{L.rule}</h1>

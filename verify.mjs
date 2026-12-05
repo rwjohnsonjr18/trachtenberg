@@ -33,7 +33,7 @@ let p = await fresh();
 ok(await p.locator(".intro .hero h1").count() === 1, "opening screen shows");
 ok((await p.locator(".story p").count()) === 6, "the story is all six paragraphs");
 await p.locator(".hero .go").click();
-ok((await p.locator(".lesson .big-x").innerText()).includes("11"), "Start opens the ×11 lesson");
+ok((await p.locator(".lesson .top .b").innerText()).includes("01") && (await p.locator(".lesson canvas.dust").count()) === 1, "Start opens the ×11 lesson, with its dust intro");
 ok((await p.locator(".slate").count()) === 2, "×11 has the book's two worked examples");
 // 2. the board walks 633 × 11 = 6963
 const steps = await p.locator(".board .ctrl button").nth(2);
