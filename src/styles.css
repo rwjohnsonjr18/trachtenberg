@@ -354,3 +354,12 @@ section { position: relative; }
 .chalked .boy-a, .chalked .boy-b, .chalked .boy-res { font-size: calc((min(100vw, 520px) - 44px) / 12.6); letter-spacing: .01em; }
 .chalked .boy-a, .chalked .boy-b, .chalked .boy-res { letter-spacing: .05em; }
 .boy.chalked { top: 23%; }
+
+/* Dec 5: each rule opens with its own example worked out in chalk dust (Dust.jsx). */
+.dust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+.lesson-hero { background: radial-gradient(90% 60% at 50% 38%, #17120c 0%, var(--k) 70%); }
+.dust-shade { background: linear-gradient(180deg, rgba(7,6,5,0) 55%, rgba(7,6,5,.85) 100%); z-index: 3; }
+.ch { background: radial-gradient(90% 70% at 50% 35%, #15100b 0%, var(--k) 75%); border-top: 1px solid var(--line); }
+.ch .ch-dust { height: 62%; }
+.ch.locked .ch-dust { opacity: .3; filter: grayscale(1); }
+.ch .no { display: none; }
