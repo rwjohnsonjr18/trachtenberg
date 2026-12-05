@@ -215,14 +215,34 @@ function Home({ st, open, practice, story }) {
   const s = st.skills[cur];
   const last = (s.last10 || []).slice(-10);
   const sk = useMemo(() => streak(st), [st]);
+  const finished = ORDER.every((m) => mastered(st.skills[m]));
   useMotion("home" + st.totalProblems);
   return (
     <div className="home">
+      {finished ? (
+        <section className="hero chapter-hero finish-hero in">
+          <Dust key="fin" n={5132437201} m={12} />
+          <div className="shade dust-shade" /><div className="frame" />
+          <div className="top"><span>Trachtenberg</span><span className="b">All nine rules</span></div>
+          <div className="copy">
+            <div className="eyebrow rv">The whole book</div>
+            <h1 className="rv d1 rule-h">You finished it. <b>No times tables.</b></h1>
+            <p className="chalk rv d2">Nine rules, mastered. Now keep them fast.</p>
+            <div className="fin-stats rv d2">
+              <div><b>{st.totalProblems}</b><span>problems</span></div>
+              <div><b>{bestInARow(st)}</b><span>best in a row</span></div>
+              <div><b>{sk.best}</b><span>best days</span></div>
+            </div>
+            <div className="pair rv d3">
+              <button className="go solid" onClick={practice}><span>Keep sharp: mixed practice</span><span>→</span></button>
+            </div>
+          </div>
+        </section>
+      ) : (
       <section className="hero chapter-hero in">
-        <Photo name={ch.img} />
-        <div className="shade" /><div className="frame" />
+        <Dust key={cur} n={LESSONS[cur].examples[0] ? LESSONS[cur].examples[0].n : 623} m={cur} />
+        <div className="shade dust-shade" /><div className="frame" />
         <div className="top"><span>Trachtenberg</span><span className="b">{sk.current ? `Day ${sk.current}` : "Rule " + pad2(chapterNo(cur)) + " / 09"}</span></div>
-        <div className="big-x rv">×{cur}</div>
         <div className="copy">
           <div className="eyebrow rv">Rule {pad2(chapterNo(cur))} — {ch.name}</div>
           <h1 className="rv d1 rule-h">{LESSONS[cur].rule}</h1>
@@ -234,6 +254,7 @@ function Home({ st, open, practice, story }) {
           </div>
         </div>
       </section>
+      )}
 
       <section className="streak io">
         <div className="eyebrow rv">Days in a row</div>

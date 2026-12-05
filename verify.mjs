@@ -77,7 +77,7 @@ const v2 = { skills: { 11: { last: [1,1,1,1,1], last10: [1,1,1,1,1,1,1,1,1,1], s
   7: { last: [], last10: [], seen: 0, correct: 0 }, 5: { last: [], last10: [], seen: 0, correct: 0 }, 9: { last: [], last10: [], seen: 0, correct: 0 }, 8: { last: [], last10: [], seen: 0, correct: 0 }, 4: { last: [], last10: [], seen: 0, correct: 0 }, 3: { last: [], last10: [], seen: 0, correct: 0 } },
   unlocked: [11, 12, 6], totalProblems: 36, seenIntro: true };
 p = await fresh(v2);
-ok((await p.locator(".chapter-hero .big-x").innerText()).includes("6"), "old save: picks up at ×6");
+ok((await p.locator(".chapter-hero .copy .eyebrow").innerText()).toLowerCase().includes("rule 03"), "old save: picks up at ×6");
 ok((await p.locator(".ch.locked").count()) === 6, "old save: six rules still locked");
 await p.context().close();
 

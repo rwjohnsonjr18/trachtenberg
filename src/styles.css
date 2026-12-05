@@ -363,3 +363,8 @@ section { position: relative; }
 .ch .ch-dust { height: 62%; }
 .ch.locked .ch-dust { opacity: .3; filter: grayscale(1); }
 .ch .no { display: none; }
+/* Dec 5: the finish screen, once all nine rules are mastered. */
+.fin-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin: 14px 0 18px; }
+.fin-stats div { padding-top: 10px; }
+.fin-stats b { display: block; font-family: var(--A); font-weight: 400; font-size: 40px; line-height: 1; color: var(--brass); }
+.fin-stats span { font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); }
