@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   ORDER, RULES, FADES, walk, diagnose, numberOfLength, rand, freshState, mastered, recent,
   fadeOf, pickRule, lengthFor, record, tally, streak, PROBLEMS_FOR_DAY, DRILLS_FOR_DAY, dayKey, dayDone,
+  bestInARow,
 } from "./engine.js";
 import { INTRO, LESSONS, CHAPTERS, chapterNo } from "./content.js";
 
@@ -638,8 +639,8 @@ function Ledger({ st, reset }) {
         <h1 className="rv d1">Every problem, <b>counted.</b></h1>
       </section>
       <section className="nums io">
-        <div className="n rv"><b>{sk.current}</b><span>days<br />in a row</span></div>
-        <div className="n rv d1"><b>{sk.best}</b><span>best<br />run</span></div>
+        <div className="n rv"><b>{sk.current}</b><span>days in a row<br />best {sk.best}</span></div>
+        <div className="n rv d1"><b>{bestInARow(st)}</b><span>best right<br />in a row</span></div>
         <div className="n rv d2"><b>{st.totalProblems}</b><span>problems<br />solved</span></div>
         <div className="n rv d3"><b>{st.totalProblems ? Math.round((totalRight / st.totalProblems) * 100) : 0}<small>%</small></b><span>right,<br />all time</span></div>
       </section>

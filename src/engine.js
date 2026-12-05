@@ -99,10 +99,24 @@ export function record(st, m, ok, when = new Date()) {
   s.last = [...s.last, ok ? 1 : 0].slice(-5);
   s.last10 = [...(s.last10 || []), ok ? 1 : 0].slice(-10);
   g.totalProblems += 1;
+  // Dec 5: answers right in a row (he got 5 straight and the ledger couldn't show it).
+  const base = g.runBest == null ? seedRun(st) : g.runBest;
+  g.runNow = ok ? (g.runNow == null ? trailingRun(st) : g.runNow) + 1 : 0;
+  g.runBest = Math.max(base, g.runNow);
   const top = g.unlocked[g.unlocked.length - 1];
   if (mastered(g.skills[top]) && g.unlocked.length < ORDER.length) g.unlocked.push(ORDER[g.unlocked.length]);
   return tally(g, "p", when);
 }
+
+// Before runBest existed, the best we can know is the longest run inside each rule's last 10.
+const longest = (a = []) => { let b = 0, r = 0; for (const x of a) { r = x ? r + 1 : 0; b = Math.max(b, r); } return b; };
+export function seedRun(st) { return Math.max(0, ...Object.values(st.skills || {}).map((s) => longest(s.last10 || s.last))); }
+function trailingRun(st) {
+  let b = 0;
+  for (const s of Object.values(st.skills || {})) { const a = s.last10 || s.last || []; let r = 0; for (let i = a.length - 1; i >= 0 && a[i]; i--) r++; b = Math.max(b, r); }
+  return b;
+}
+export const bestInARow = (st) => (st.runBest == null ? seedRun(st) : st.runBest);
 
 // ---- Day streak (Dec 4) ---------------------------------------------------------------
 // A day counts once he's answered PROBLEMS_FOR_DAY practice problems, or done
