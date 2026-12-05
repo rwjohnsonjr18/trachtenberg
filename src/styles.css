@@ -346,3 +346,4 @@ section { position: relative; }
 .chalked .boy-b small { font-family: var(--A); font-size: .8em; opacity: .9; margin-right: .3em; vertical-align: 0; }
 .chalked .eq-rule { transform: none; filter: url(#chalkf); }
 .chalked .boy-res:nth-of-type(odd) { transform: none; }
+.chalked .boy-b small { font-size: 1em; opacity: .75; }
